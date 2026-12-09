@@ -29,6 +29,7 @@ comes up, the user's audio arrives on an `audio` track, hangup arrives on the
 - `mesh_voice.py` — the endpoint: `--bot grok-bot --bind <tailnet-ip> [--port 10001]`
 - `test_phone.py` — simulated Meshenger caller (aiortc + same crypto) for a deployed bot
 - `test_conversation.py` — automated loopback conversation test
+- `test_startup.py` — start-up checks (`--offline`, card, flags) and call-cleanup tests
 - `venv/` — Python env (qrcode, pillow, pynacl, aiortc)
 
 ## Conversation
@@ -52,7 +53,10 @@ model is already on disk. It prints each thing that would need the internet.
 Without `--offline` the bot may use cloud services and must not be described
 as working without internet.
 
-`--no-agent --greeting hello.mp3` keeps the old greeting-only behaviour.
+`--no-agent --greeting hello.mp3` keeps the old greeting-only behaviour
+(`--greeting` is refused without `--no-agent`). A Tailscale address
+(100.64.0.0/10) counts as local for `--offline`. See `DEPLOY.md` for the full
+start-up steps.
 
 ## Verified
 
