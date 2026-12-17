@@ -48,9 +48,50 @@ comes up, the user's audio arrives on an `audio` track, hangup arrives on the
   outbound audio track. The hook is `VoiceEndpoint.on_audio_track()`. TTS
   exists (`/opt/hatch/bin/tts`); STT needs a pick (faster-whisper); the agent
   brain needs a choice (DeepSeek is already wired via vault for HelixMain).
-- **Deploy blocked**: needs the Tailscale tunnel approval for grokbot-box
-  (still not surfacing). When it opens: copy `mesh_voice.py`,
-  `mesh_crypto.py`, the key, and run with `--bind 100.109.5.90`.
+- **Not deployed** (checked 2026-12-16, 11:23 PM ET). See "Deploy status"
+  below.
+
+## Deploy status
+
+**Checked 2026-12-16, 11:21–11:24 PM ET: not deployed. Nothing was found
+running this endpoint anywhere that could be checked.**
+
+Evidence from that check:
+
+- GitHub, on this repo and on `HelixMain/Mesh-Voice`: 0 deployments,
+  0 environments, 0 Actions workflows.
+- This box: no mesh-voice process (`ps`), and nothing listening on TCP 10001
+  (`ss -ltnp`). The only mesh-voice copy here, `/home/box/mesh-voice/`, has a
+  log with one line, `[grok-bot] listening on 127.0.0.1:10001` (a local test).
+- Tailnet: the Tailscale client is not installed on this box and its SOCKS
+  proxy at `localhost:1055` refuses connections, so the tailnet peer list
+  could not be read. Direct TCP connects to port 10001 on the addresses the
+  docs name (`100.109.5.90` grokbot-box, `100.68.40.50`) got no answer.
+  On 2026-12-08, `100.109.5.90` was not in the tailnet peer list.
+- Contabo VPS `173.249.19.47` (named on the status board): ports 22, 80 and
+  443 answered; TCP 10001 and 10002 did not answer from this box. A firewall
+  could also cause that, so this shows "not reachable", not proof that
+  nothing runs there.
+- `/home/box/mesh-voice.log` holds agent-voice (the Nostr voice endpoint)
+  log lines from 2026-10-06 to 2026-10-11, including "card loaded … offerings:
+  7" and "subscribing to wss://omokoda.duckdns.org:3443". The helixmain
+  roadmap's line "mesh-voice on grokbot-box … card loaded, 7 offerings,
+  subscribed to relay" matches that agent-voice log. mesh-voice itself has no
+  relay code and, on this branch, no card loading.
+
+**Not verified:** no call from a real Meshenger phone is recorded anywhere.
+Loopback tests with a simulated phone are the only call proof.
+
+**To go live:**
+
+1. Pick a host that stays on and that the caller's phone can reach (same
+   Wi-Fi/LAN, or the same Tailscale tailnet). Strangers on the open internet
+   cannot reach a LAN/tailnet address, and the caller needs the Meshenger app.
+2. Install and start it there. `DEPLOY.md` on this branch is out of date
+   (it still names `100.109.5.90`). Draft PR #2 rewrites it with the status
+   "not deployed" and current start commands.
+3. Make one real Meshenger call from a phone and log the date, phone, network
+   and what was heard. Only then call it deployed.
 
 ## Add a bot
 
