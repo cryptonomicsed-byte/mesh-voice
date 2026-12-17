@@ -1,11 +1,11 @@
 # Deploying the Meshenger voice endpoint
 
-> **Status: not deployed.** As of 2026-12-08 nothing is running this endpoint:
-> nothing listens on TCP 10001, the address this guide used to name
-> (`100.109.5.90`) is no longer on the tailnet, and no real Meshenger Android
-> call has been tried. This file is the recipe for *when* it is deployed. It is
-> not a record that it was. Don't call it live until a real phone call has been
-> logged (see "Test from the phone").
+> **Status: running on Contabo, localhost only (127.0.0.1:10001), per the
+> HelixMain ops audit of 2026-12-16; no real Meshenger call recorded. See
+> README Deploy status.** Localhost-only means Meshenger phones can't reach it
+> directly. This file is the recipe for running it where a phone can reach it.
+> Don't call it a working guest door until a real phone call has been logged
+> (see "Test from the phone").
 
 You need: a Linux machine that stays on, the Meshenger app on the caller's phone,
 and a network path from the phone to that machine (same Wi-Fi, or both on the
